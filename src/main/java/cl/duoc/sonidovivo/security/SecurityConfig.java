@@ -77,6 +77,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/productos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/productos/**").hasRole("ADMIN")
 
+                        // Gestión de pedidos: usuarios autenticados crean y ven sus pedidos; ADMIN lista todos
+                        .requestMatchers(HttpMethod.POST, "/api/pedidos").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/pedidos/mis-pedidos").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/pedidos").hasRole("ADMIN")
+
                         // Cualquier otra petición requiere autenticación
                         .anyRequest().authenticated()
                 )
